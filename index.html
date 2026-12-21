@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevé terrain – dangers près de la caténaire</title>
+<link rel="stylesheet" href="app/terrain.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="tr-tete">
+  <h1>Relevé terrain</h1>
+  <p class="tr-sous">Dangers près de la caténaire</p>
+</header>
+<p class="tr-avis" role="note">Aide au repérage seulement. L’absence d’alerte ne veut pas dire que l’endroit est sûr. Ne jamais s’approcher des fils ou de la voie pour une photo.</p>
+
+<main id="tr-app">
+  <section class="tr-bloc">
+    <h2>1. Lieu</h2>
+    <label>Ligne <input id="tr-ligne" autocomplete="off" placeholder="ex. L1"></label>
+    <label>Voie <input id="tr-voie" autocomplete="off" placeholder="ex. V1"></label>
+    <label>Numéro du mât le plus proche <input id="tr-mat" autocomplete="off" placeholder="ex. 123-45"></label>
+    <button type="button" id="tr-gps">Prendre la position GPS</button>
+    <p id="tr-gps-etat" class="tr-petit"></p>
+  </section>
+
+  <section class="tr-bloc">
+    <h2>2. Type de danger</h2>
+    <select id="tr-categorie"><option value="">— choisir —</option></select>
+    <p id="tr-aide" class="tr-petit"></p>
+  </section>
+
+  <section class="tr-bloc" id="tr-bloc-alertes" aria-live="polite">
+    <h2>À surveiller</h2>
+    <div id="tr-resultat" class="tr-resultat"></div>
+    <ul id="tr-alertes" class="tr-alertes"></ul>
+    <h3>Photos encore nécessaires</h3>
+    <ul id="tr-manquantes" class="tr-manquantes"></ul>
+  </section>
+
+  <section class="tr-bloc">
+    <h2>3. Photos</h2>
+    <div id="tr-photos"></div>
+  </section>
+
+  <section class="tr-bloc">
+    <h2>4. Questions</h2>
+    <div id="tr-questions"></div>
+    <div id="tr-etats"></div>
+  </section>
+
+  <section class="tr-bloc">
+    <h2>5. Mesures</h2>
+    <div id="tr-mesures"></div>
+    <label>Remarque <textarea id="tr-remarque" rows="2"></textarea></label>
+  </section>
+
+  <section class="tr-bloc">
+    <h2>Mode AR (tablette Android)</h2>
+    <p id="ar-etat" class="tr-petit">Vérification…</p>
+    <label>Hauteur du fil de contact (m) <input id="ar-hauteur" inputmode="decimal" autocomplete="off"></label>
+    <p id="ar-hauteur-aide" class="tr-petit"></p>
+    <label>Rayon de la zone de protection (m) <input id="ar-rayon" inputmode="decimal" autocomplete="off" placeholder="à choisir"></label>
+    <div id="ar-zones" class="ar-zones"></div>
+    <button type="button" id="ar-demarrer" class="tr-principal" hidden>Démarrer le mode AR</button>
+    <p class="tr-petit">Dans l’image de la caméra : mesurer entre deux points, poser un fil virtuel au-dessus de la voie avec sa zone, puis toucher une branche ou un objet pour voir sa distance au fil. Précision de la tablette inconnue : indiquer l’incertitude avant de reprendre la mesure.</p>
+  </section>
+
+  <section class="tr-bloc">
+    <h2>6. Enregistrer</h2>
+    <p id="tr-manques" class="tr-petit"></p>
+    <button type="button" id="tr-garder" class="tr-principal">Garder sur le téléphone</button>
+    <button type="button" id="tr-envoyer">Envoyer les relevés au dépôt</button>
+    <p id="tr-envoi-etat" class="tr-petit" aria-live="polite"></p>
+    <ul id="tr-file" class="tr-file"></ul>
+  </section>
+
+  <details class="tr-bloc">
+    <summary>Réglages du dépôt</summary>
+    <label>Propriétaire <input id="tr-proprietaire" autocomplete="off"></label>
+    <label>Dépôt <input id="tr-depot" autocomplete="off"></label>
+    <label>Branche des relevés <input id="tr-branche" autocomplete="off"></label>
+    <label>Clé GitHub (droit « Contents : lecture et écriture » sur ce dépôt seulement)
+      <input id="tr-jeton" type="password" autocomplete="off"></label>
+    <button type="button" id="tr-reglages-garder">Garder les réglages</button>
+    <button type="button" id="tr-verifier">Vérifier l’accès</button>
+    <p id="tr-reglages-etat" class="tr-petit"></p>
+    <p class="tr-petit">La clé reste dans ce navigateur et n’est envoyée qu’à GitHub. Les relevés vont sur une branche à part, jamais sur la branche principale.</p>
+  </details>
+</main>
+
+<div id="ar-overlay" class="ar-overlay" hidden>
+  <div class="ar-barre">
+    <button type="button" id="ar-mode-mesurer">Mesurer</button>
+    <button type="button" id="ar-mode-fil">Poser le fil</button>
+    <button type="button" id="ar-mode-distance">Distance au fil</button>
+    <button type="button" id="ar-effacer">Effacer</button>
+    <button type="button" id="ar-reprendre" disabled>Reprendre dans le relevé</button>
+    <button type="button" id="ar-quitter">Quitter</button>
+  </div>
+  <p id="ar-info" class="ar-info ar-barre" aria-live="polite"></p>
+</div>
+
+<script src="config/regles-environnement.js"></script>
+<script src="app/terrain.js"></script>
+<script src="app/terrain-depot.js"></script>
+<script src="app/terrain-ui.js"></script>
+<script src="app/terrain-ar.js"></script>
+<script src="app/terrain-ar-ui.js"></script>
+</body>
+</html>
